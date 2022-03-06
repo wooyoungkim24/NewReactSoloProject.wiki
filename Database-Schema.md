@@ -22,6 +22,13 @@ Table Users {
 //   createdAt timestamp
 //   updatedAt timestamp
 // }
+Table Bookings{
+  id integer [primary key]
+  userId integer
+  checkIn dateonly
+  checkOut dateonly
+  
+}
 
 Table Spots {
   id integer [primary key]
@@ -118,22 +125,6 @@ Table Photos{
   spotId integer
   photoArray array
 }
-// Ref: Businesses.ownerId > Users.id
-// Ref: Reviews.userId > Users.id
-// Ref: Businesses.amenitiesId - Amenities.id
-
-// // Ref: "GroupOfCollections"."userId" - "Users"."id"
-
-// Ref: Reviews.businessId > Businesses.id
-
-// Ref: Businesses.businessTypeId > BusinessTypes.id
-
-
-
-// Ref: "BusinessTypes"."id" < "BusinessTypes"."name"
-
-
-
 
 
 Ref: "ApartmentSpotTypes"."spotId" - "Spots"."id"
@@ -158,4 +149,6 @@ Ref: "Amenities"."spotId" - "Spots"."id"
 Ref: "Photos"."spotId" - "Spots"."id"
 
 Ref: "Spots"."userId" > "Users"."id"
+
+Ref: "Bookings"."userId" < "Spots"."id"
 ```
